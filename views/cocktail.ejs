@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<a href="javascript:history.back()" class="back-link">← Back</a>
+
+<div class="detail-layout">
+    <div class="detail-image-col">
+        <img src="<%= cocktail.image %>" alt="<%= cocktail.name %>" class="detail-image">
+        <div class="quick-facts">
+            <h3>Quick Facts</h3>
+            <uL>
+                <li><strong>Type:</strong> <%= cocktail.alcoholic %></li>
+                <li><strong>Category:</strong> <%= cocktail.category %></li>
+                <li><strong>Glass:</strong> <%= cocktail.glass %></li>
+            </uL>
+        </div>
+    </div>
+
+    <div class="detail-info-col">
+        <h1 class="detail-name"><%= cocktail.name %></h1>
+
+        <h2>🧪 Ingredients</h2>
+        <ul class="ingredient-list">
+            <% cocktail.ingredients.forEach(ing => { %>
+                <li>
+                    <span class="ing-measure"><%= ing.measure %></span>
+                    <span class="ing-name"><%= ing.name %></span>
+                </li>
+            <% }) %>
+        </ul>
+
+        <h2>📋 Instructions</h2>
+        <p class="instructions-text"><%= cocktail.instructions %></p>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

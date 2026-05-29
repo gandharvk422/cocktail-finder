@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <h1>Discover Your Perfect Cocktail</h1>
+    <p>Search thousands of cocktail recipes with ingredients and instructions.</p>
+
+    <form class="hero-search" action="/search" method="GET">
+        <input type="text" name="q" placeholder="Try 'Margarita', 'Mojito'..." class="search-input">
+        <button type="submit" class="btn-primary">Search 🔍</button>
+    </form>
+
+    <div class="hero-actions">
+        <a href="/random" class="btn-secondary">🎲 Surprise Me!</a>
+        <a href="/category" class="btn-secondary">📂 Browse Categories</a>
+    </div>
+</section>
+
+<% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% if (featuredDrink) { %>
+    <section class="featured-section">
+        <h2 class="section-title">✨ Featured Cocktail</h2>
+        <div class="drink-card drink-card--featured">
+            <img src="<%= featuredDrink.image %>/preview" alt="<%= featuredDrink.name %>">
+            <div class="drink-info">
+                <h3 class="drink-name"><%= featuredDrink.name %></h3>
+                <p><%= featuredDrink.category %> · <%= featuredDrink.glass %></p>
+                <ul>
+                    <% featuredDrink.ingredients.forEach(ing => { %>
+                        <li><%= ing.measure %> - <%= ing.name %></li>
+                    <% }) %>
+                </ul>
+                <p><%= featuredDrink.instructions %></p>
+                <a href="/cocktail/<%= featuredDrink.id %>" class="btn-primary">View Full Recipe →</a>
+            </div>
+        </div>
+    </section>
+<% } %>
+
+<%- include('partials/footer') %>

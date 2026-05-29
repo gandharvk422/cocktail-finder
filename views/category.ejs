@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<section class="page-header">
+    <h1>Browse by Category</h1>
+    <p>Select a category to explore cocktails</p>
+</section>
+
+<% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<div class="category-pills">
+    <% categories.forEach(cat => { %>
+    <a href = "/category/?c=<%= encodeURIComponent(cat) %>" class="pill <%= selected === cat ? 'pill--active' : '' %>">
+        <%= cat %>
+    </a>
+    <% }) %>
+</div>
+
+<% if (selected && results.length > 0) { %>
+    <h2 class="section-title"><%= results.length %> cocktails in "<%= selected %>"</h2>
+    <div class="drinks-grid">
+        <% results.forEach(drink => { %>
+            <a href="/cocktail/<%= drink.id %>" class="drink-card drink-card--grid">
+                <img src="<%= drink.image %>/preview" alt="<%= drink.name %>" class="drink-thumb">
+                <div class="card-body">
+                    <h3><%= drink.name %></h3>
+                    <span class="btn-link">View Recipe →</span>
+                </div>
+            </a>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>

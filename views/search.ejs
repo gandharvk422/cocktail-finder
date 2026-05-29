@@ -1,0 +1,34 @@
+<%- include("partials/header") %>
+
+<section class="page-header">
+    <h1>Search Cocktails</h1>
+    <form class="search-bar" action="/search" method="GET">
+        <input type="text" name="q" value="<%= query %>" placeholder="Search by name..." class="search-input">
+        <button type="submit" class="btn-primary">Search 🔍</button>
+    </form>
+</section>
+
+<% if (error) { %>
+    <div class="alert alert-error">
+        <%= error %>
+    </div>
+<% } %>
+
+<% if (results.length > 0) { %>
+    <p>Found <strong><%= results.length %></strong> results for "<strong><%= query %></strong>"</p>
+    <div class="drinks-grid">
+        <% results.forEach(drink => { %>
+            <a href="/cocktail/<%= drink.id %>" class="drink-card drink-card--grid">
+                <img src="<%= drink.image %>/preview" alt="<%= drink.name %>" class="drink-thumb">
+                <div class="card-body">
+                    <h3><%= drink.name %></h3>
+                    <p><%= drink.category %></p>
+                </div>
+            </a>
+        <% }) %>
+    </div>
+<% } else if (query) { %>
+    <p>No results for "<%= query %>" - try something else!</p>
+<% } %>
+
+<%- include("partials/footer") %>
